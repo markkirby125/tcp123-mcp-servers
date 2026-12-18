@@ -2,7 +2,7 @@
 // Served at <page>/index.md and to requests that ask for text/markdown or come
 // from known AI crawlers, matching how the main tcp123.uk Worker does it.
 
-import { goFaqs, goTools, m365Faqs, m365Tools, REPO, UPDATED } from './page-content.js';
+import { goFaqs, goTools, m365Faqs, m365Tools, REPO, UPDATED, GLAMA } from './page-content.js';
 
 const plain = (html) => html.replace(/<code>(.*?)<\/code>/g, '`$1`').replace(/<a href="([^"]+)">(.*?)<\/a>/g, '[$2]($1)')
   .replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&rarr;/g, '->').replace(/&rsaquo;/g, '>');
@@ -48,6 +48,7 @@ export const MARKDOWN = {
 - Server address: \`https://tcp123.uk/mcp/go-live-check\` (Streamable HTTP, no sign-up, no API key)
 - Web page: https://tcp123.uk/tools/go-live-check/
 - Official MCP Registry name: \`uk.tcp123/go-live-check\`
+- Glama connector: ${GLAMA}/go-live-check
 - Source code (MIT): ${REPO}
 
 ## Tools
@@ -92,6 +93,7 @@ ${footer}
 - Server address: \`https://tcp123.uk/mcp/m365-tenant-lookup\` (Streamable HTTP, no sign-up, no API key)
 - Web page: https://tcp123.uk/tools/m365-tenant-lookup/
 - Official MCP Registry name: \`uk.tcp123/m365-tenant-lookup\`
+- Glama connector: ${GLAMA}/m365-tenant-lookup
 - Source code (MIT): ${REPO}
 
 ## Tools

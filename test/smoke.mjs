@@ -127,6 +127,11 @@ for (const p of ['/tools/', '/tools/go-live-check/', '/tools/m365-tenant-lookup/
   assert.equal(res.headers.get('reporting-endpoints'), 'csp-endpoint="https://tcp123.uk/api/csp-report"', `${p} reporting-endpoints`);
   const html = await res.text();
   assert.ok(html.includes('<h1'), p);
+  const slug = p.split('/')[2];
+  if (slug) {
+    assert.ok(html.includes(`<a href="https://glama.ai/mcp/connectors/uk.tcp123/${slug}">Try it on Glama</a>`), `${p} glama link`);
+    assert.ok(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].some((n) => n.sameAs?.includes(`https://glama.ai/mcp/connectors/uk.tcp123/${slug}`)), `${p} glama sameAs`);
+  }
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.ok(ld['@graph'].length >= 2);
   for (const bad of ['guarantee', 'SMEs', 'SMBs', 'Cyber Essentials', '24/7', 'over 25 years', 'over 20 years']) assert.ok(!html.includes(bad), `${p} contains banned wording "${bad}"`);
@@ -159,6 +164,7 @@ for (const p of ['/tools/', '/tools/go-live-check/', '/tools/m365-tenant-lookup/
   const md = await m.text();
   assert.ok(md.startsWith('# '), p);
   assert.ok(md.includes('github.com/markkirby125/tcp123-mcp-servers'), p);
+  if (p.split('/')[2]) assert.ok(md.includes(`- Glama connector: https://glama.ai/mcp/connectors/uk.tcp123/${p.split('/')[2]}\n`), `${p} markdown glama line`);
   assert.ok(!/<[a-z]+[ >]/.test(md.replace(/<application[^>]*>/g, '')), `${p} markdown contains HTML`);
   m = await worker.fetch(new Request(`https://tcp123.uk${p}`, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; GPTBot/1.2)' } }), env);
   assert.ok(m.headers.get('content-type').startsWith('text/markdown'), `${p} GPTBot gets markdown`);
