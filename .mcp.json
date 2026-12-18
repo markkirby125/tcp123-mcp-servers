@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "go-live-check": {
+      "type": "http",
+      "url": "https://tcp123.uk/mcp/go-live-check"
+    },
+    "m365-tenant-lookup": {
+      "type": "http",
+      "url": "https://tcp123.uk/mcp/m365-tenant-lookup"
+    }
+  }
+}

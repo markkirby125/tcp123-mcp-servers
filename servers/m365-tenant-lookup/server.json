@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "uk.tcp123/m365-tenant-lookup",
+  "title": "M365 Tenant Lookup",
+  "description": "Find a domain's Microsoft 365 tenant ID, check its M365 DNS and get Entra ID / MSAL app config.",
+  "version": "1.0.1",
+  "websiteUrl": "https://tcp123.uk/tools/m365-tenant-lookup/",
+  "repository": {
+    "url": "https://github.com/markkirby125/tcp123-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tcp123.uk/mcp/m365-tenant-lookup"
+    }
+  ]
+}

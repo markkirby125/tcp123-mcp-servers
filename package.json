@@ -1,0 +1,13 @@
+{
+  "name": "tcp123-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --format=esm --target=es2022 --outfile=dist/worker.js",
+    "test": "node test/smoke.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

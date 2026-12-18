@@ -1,0 +1,15 @@
+{
+  "name": "tcp123-mcp-servers",
+  "description": "Free MCP servers from TCP123 IT Services: Go-Live Check and M365 Tenant Lookup",
+  "owner": {
+    "name": "Paul Kirby",
+    "url": "https://tcp123.uk/"
+  },
+  "plugins": [
+    {
+      "name": "tcp123-it-tools",
+      "source": "./",
+      "description": "Website go-live and security header checks, and Microsoft 365 tenant, DNS and Entra ID config lookups"
+    }
+  ]
+}

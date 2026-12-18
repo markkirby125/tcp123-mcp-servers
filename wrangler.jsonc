@@ -1,0 +1,20 @@
+{
+  // Free MCP servers and their pages on tcp123.uk. A separate Worker from
+  // tcp123uk-web-main: these zone routes take precedence over the main site's
+  // Custom Domain for /tools* and /mcp* only. Anything else under those paths
+  // is passed back to the main site with fetch(request).
+  "name": "tcp123-tools",
+  "main": "./src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "tcp123.uk/tools*", "zone_name": "tcp123.uk" },
+    { "pattern": "tcp123.uk/mcp*", "zone_name": "tcp123.uk" }
+  ],
+  // 30 MCP calls per minute per IP per server.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1231", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "tcp123-it-tools",
+  "displayName": "TCP123 IT Tools: Go-Live Check and M365 Tenant Lookup",
+  "version": "1.0.1",
+  "description": "Two free MCP servers and skills: check a website is ready to go live (security headers, CSP, noindex, CAA, DNSSEC) and look up a domain's Microsoft 365 tenant, DNS and Entra ID app config.",
+  "author": {
+    "name": "Paul Kirby",
+    "url": "https://tcp123.uk/about-us/"
+  },
+  "homepage": "https://tcp123.uk/tools/",
+  "repository": "https://github.com/markkirby125/tcp123-mcp-servers",
+  "license": "MIT",
+  "keywords": [
+    "mcp server",
+    "security headers",
+    "content security policy",
+    "website launch",
+    "microsoft 365",
+    "entra id",
+    "tenant id",
+    "msal",
+    "dns"
+  ],
+  "documentationUrl": "https://tcp123.uk/tools/",
+  "supportUrl": "https://tcp123.uk/",
+  "privacyPolicyUrl": "https://tcp123.uk/privacy-policy/",
+  "termsOfServiceUrl": "https://tcp123.uk/legal/",
+  "network": {
+    "hosts": [
+      "tcp123.uk"
+    ]
+  }
+}
