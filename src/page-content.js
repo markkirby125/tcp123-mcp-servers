@@ -9,7 +9,7 @@ export const UPDATED = '2026-12-18';
 const GO_URL = 'https://tcp123.uk/mcp/go-live-check';
 const M365_URL = 'https://tcp123.uk/mcp/m365-tenant-lookup';
 
-function app({ path, name, description, features }) {
+function app({ path, name, description, features, listings = [] }) {
   return {
     '@type': 'SoftwareApplication',
     '@id': `https://tcp123.uk${path}#app`,
@@ -28,7 +28,7 @@ function app({ path, name, description, features }) {
     datePublished: '2026-12-18',
     dateModified: UPDATED,
     inLanguage: 'en-GB',
-    sameAs: [REPO],
+    sameAs: [REPO, ...listings],
     isBasedOn: {
       '@type': 'SoftwareSourceCode',
       codeRepository: REPO,
@@ -67,7 +67,7 @@ export function goLivePage() {
     description,
     breadcrumb: [{ name: 'Home', path: '/' }, { name: 'Free tools', path: '/tools/' }, { name: 'Go-Live Check', path }],
     schema: [
-      app({ path, name: 'Go-Live Check MCP server', description, features: goTools.map(([n, d]) => `${n}: ${d}`) }),
+      app({ path, name: 'Go-Live Check MCP server', description, features: goTools.map(([n, d]) => `${n}: ${d}`), listings: ['https://mcptry.com/servers/uk.tcp123/go-live-check'] }),
       faqSchema(goFaqs),
     ],
     body: `

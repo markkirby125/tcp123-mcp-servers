@@ -1,5 +1,7 @@
 # Free MCP servers: Go-Live Check and M365 Tenant Lookup
 
+[![mcptry](https://mcptry.com/badge/uk.tcp123/go-live-check)](https://mcptry.com/servers/uk.tcp123/go-live-check)
+
 <!-- mcp-name: uk.tcp123/go-live-check -->
 <!-- mcp-name: uk.tcp123/m365-tenant-lookup -->
 
