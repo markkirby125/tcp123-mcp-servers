@@ -118,12 +118,12 @@ assert.equal(r.body.length, 1);
 let res = await worker.fetch(new Request('https://tcp123.uk/mcp/go-live-check'), env);
 assert.equal(res.status, 405);
 const EXPECTED_PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=()';
-const EXPECTED_CSP_REPORT_ONLY = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'";
+const EXPECTED_CSP = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests";
 for (const p of ['/tools/', '/tools/go-live-check/', '/tools/m365-tenant-lookup/']) {
   res = await worker.fetch(new Request(`https://tcp123.uk${p}`), env);
   assert.equal(res.status, 200, p);
   assert.equal(res.headers.get('permissions-policy'), EXPECTED_PERMISSIONS_POLICY, `${p} permissions-policy`);
-  assert.equal(res.headers.get('content-security-policy-report-only'), EXPECTED_CSP_REPORT_ONLY, `${p} csp-report-only`);
+  assert.equal(res.headers.get('content-security-policy'), EXPECTED_CSP, `${p} csp`); assert.equal(res.headers.get('content-security-policy-report-only'), null, `${p} no report-only`);
   const html = await res.text();
   assert.ok(html.includes('<h1'), p);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
