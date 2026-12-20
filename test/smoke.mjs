@@ -131,6 +131,10 @@ for (const p of ['/tools/', '/tools/go-live-check/', '/tools/m365-tenant-lookup/
   if (slug) {
     assert.ok(html.includes(`<a href="https://glama.ai/mcp/connectors/uk.tcp123/${slug}">Try it on Glama</a>`), `${p} glama link`);
     assert.ok(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].some((n) => n.sameAs?.includes(`https://glama.ai/mcp/connectors/uk.tcp123/${slug}`)), `${p} glama sameAs`);
+    if (slug === 'm365-tenant-lookup') {
+      assert.ok(html.includes('<a href="https://mcpservers.org/servers/tcp123-uk-tools-m365-tenant-lookup">mcpservers.org</a>'), `${p} mcpservers.org link`);
+      assert.ok(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].some((n) => n.sameAs?.includes('https://mcpservers.org/servers/tcp123-uk-tools-m365-tenant-lookup')), `${p} mcpservers.org sameAs`);
+    }
   }
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.ok(ld['@graph'].length >= 2);
@@ -165,6 +169,7 @@ for (const p of ['/tools/', '/tools/go-live-check/', '/tools/m365-tenant-lookup/
   assert.ok(md.startsWith('# '), p);
   assert.ok(md.includes('github.com/markkirby125/tcp123-mcp-servers'), p);
   if (p.split('/')[2]) assert.ok(md.includes(`- Glama connector: https://glama.ai/mcp/connectors/uk.tcp123/${p.split('/')[2]}\n`), `${p} markdown glama line`);
+  if (p === '/tools/m365-tenant-lookup/') assert.ok(md.includes('- mcpservers.org listing: https://mcpservers.org/servers/tcp123-uk-tools-m365-tenant-lookup\n'), `${p} markdown mcpservers.org line`);
   assert.ok(!/<[a-z]+[ >]/.test(md.replace(/<application[^>]*>/g, '')), `${p} markdown contains HTML`);
   m = await worker.fetch(new Request(`https://tcp123.uk${p}`, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; GPTBot/1.2)' } }), env);
   assert.ok(m.headers.get('content-type').startsWith('text/markdown'), `${p} GPTBot gets markdown`);

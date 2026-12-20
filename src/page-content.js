@@ -7,6 +7,7 @@ const ORG = { '@id': 'https://tcp123.uk/#organization' };
 export const REPO = 'https://github.com/markkirby125/tcp123-mcp-servers';
 export const UPDATED = '2026-12-18';
 export const GLAMA = 'https://glama.ai/mcp/connectors/uk.tcp123';
+export const MCPSERVERS_M365 = 'https://mcpservers.org/servers/tcp123-uk-tools-m365-tenant-lookup';
 const GO_URL = 'https://tcp123.uk/mcp/go-live-check';
 const M365_URL = 'https://tcp123.uk/mcp/m365-tenant-lookup';
 
@@ -169,14 +170,14 @@ export function m365Page() {
     description,
     breadcrumb: [{ name: 'Home', path: '/' }, { name: 'Free tools', path: '/tools/' }, { name: 'M365 Tenant Lookup', path }],
     schema: [
-      app({ path, name: 'M365 Tenant Lookup MCP server', description, features: m365Tools.map(([n, d]) => `${n}: ${d}`), listings: [`${GLAMA}/m365-tenant-lookup`] }),
+      app({ path, name: 'M365 Tenant Lookup MCP server', description, features: m365Tools.map(([n, d]) => `${n}: ${d}`), listings: [MCPSERVERS_M365, `${GLAMA}/m365-tenant-lookup`] }),
       faqSchema(m365Faqs),
     ],
     body: `
         <h1 class="tools-h1">M365 Tenant Lookup: tenant ID, DNS and Entra config in your assistant</h1>
         <p class="tools-lead">Building something that signs in with Microsoft, or planning a move to Microsoft 365? Ask your assistant. The M365 Tenant Lookup MCP server finds a domain's tenant ID and sign-in type, checks its Microsoft 365 DNS records, and writes the MSAL config for you.</p>
         <p class="tools-url"><span>Server address:</span> <code>${M365_URL}</code></p>
-        <p class="tools-meta">Open source (MIT) on <a href="${REPO}">GitHub</a> &middot; Listed in the official MCP Registry as <code>uk.tcp123/m365-tenant-lookup</code> &middot; <a href="${GLAMA}/m365-tenant-lookup">Try it on Glama</a> &middot; Updated <time datetime="${UPDATED}">18 December 2026</time></p>
+        <p class="tools-meta">Open source (MIT) on <a href="${REPO}">GitHub</a> &middot; Listed in the official MCP Registry as <code>uk.tcp123/m365-tenant-lookup</code> and on <a href="${MCPSERVERS_M365}">mcpservers.org</a> &middot; <a href="${GLAMA}/m365-tenant-lookup">Try it on Glama</a> &middot; Updated <time datetime="${UPDATED}">18 December 2026</time></p>
         <div class="tools-actions">
           <a href="#connect" class="btn btn-primary">Connect it</a>
           <a href="#tools" class="btn btn-secondary">See the tools</a>
